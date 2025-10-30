@@ -1,0 +1,38 @@
+data("Affairs", package = "AER")
+head(Affairs)
+
+# Scatter plot
+plot(Affairs$gender, Affairs$affairs,
+     main = "Base: Gender vs. Affairs",
+     xlab = "Gender",
+     ylab = "Affairs")
+
+# Histogram
+hist(Affairs$yearsmarried,
+     main = "Base: Distribution of YearsMarried",
+     xlab = "YearsMarried")
+
+library(lattice)
+
+# Conditional scatter plot (small multiples)
+xyplot(yearsmarried ~ gender | factor(affairs),
+       data = Affairs,
+       main = "Lattice: YearsMarried vs. Gender by Affairs")
+
+# Box-and-whisker plot
+bwplot(education ~ factor(gender),
+        data = Affairs,
+        main = "Lattice: Education vs. gender")
+
+library(ggplot2)
+
+# Scatter plot with smoothing
+ggplot(Affairs, aes(x = education, y = occupation, color = factor(gender))) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(title = "ggplot2: Occupation vs. Education with trend by Gender")
+
+ggplot(Affairs, aes(rating)) +
+  geom_histogram(binwidth = 1) +
+  facet_wrap(~ gender) +
+  labs(title = "ggplot2: Rating distribution by Gender")
